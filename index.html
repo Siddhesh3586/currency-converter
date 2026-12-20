@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BadliDost — Currency Converter | Dollar ho ya Dirham, hisaab pakka</title>
+<meta name="description" content="BadliDost — a premium currency converter. Convert between 18 currencies, add bank fees, use your own rate, save conversions. Sample rates you can edit — no fake live claims.">
+<meta property="og:title" content="BadliDost — Currency Converter">
+<meta property="og:description" content="Dollar ho ya Dirham, hisaab pakka. 18 currencies, fee calculator, apna rate, saved conversions.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123524'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%23e9c46a' text-anchor='middle'%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="glow glow-a" aria-hidden="true"></div>
+<div class="glow glow-b" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#" aria-label="BadliDost home">
+    <span class="brand-mark" aria-hidden="true">₹</span>
+    <span class="brand-name">Badli<em>Dost</em></span>
+  </a>
+  <span class="top-pill">18 currencies · offline-ready</span>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow reveal">Currency converter</p>
+    <h1 class="reveal">Dollar ho ya Dirham,<br><span class="accent">hisaab pakka.</span></h1>
+    <p class="lede reveal">Amount daalo, currency chuno — bank fee ke baad haath mein kitna aayega, woh bhi saaf dikhega. Rate apna hai toh woh bhi daal sakte ho.</p>
+    <div class="stats reveal" role="list" aria-label="Highlights">
+      <div class="stat" role="listitem"><b data-count="18">0</b><span>currencies</span></div>
+      <div class="stat" role="listitem"><b data-count="306">0</b><span>pairs</span></div>
+      <div class="stat" role="listitem"><b data-count="0" data-suffix="₹">0</b><span>chhupa charge</span></div>
+    </div>
+  </section>
+
+  <section class="card converter reveal" aria-label="Converter">
+    <div class="card-head">
+      <h2>Badlo abhi</h2>
+      <span class="sample-badge" title="Rates are editable sample values, not a live feed">Sample rates · edit kar sakte ho</span>
+    </div>
+
+    <label class="field-label" for="amount">Amount</label>
+    <div class="amount-row">
+      <span class="amount-sym" id="amountSym" aria-hidden="true">$</span>
+      <input id="amount" type="text" inputmode="decimal" value="100" autocomplete="off" aria-describedby="amountHint">
+    </div>
+    <p class="hint" id="amountHint">Commas chalenge — jaise 1,00,000</p>
+
+    <div class="quick" aria-label="Quick amounts">
+      <button type="button" class="chip" data-amt="10">10</button>
+      <button type="button" class="chip" data-amt="50">50</button>
+      <button type="button" class="chip" data-amt="100">100</button>
+      <button type="button" class="chip" data-amt="500">500</button>
+      <button type="button" class="chip" data-amt="1000">1,000</button>
+      <button type="button" class="chip" data-amt="10000">10,000</button>
+    </div>
+
+    <div class="pair-row">
+      <div class="select-wrap">
+        <label class="field-label" for="fromCur">Se (from)</label>
+        <select id="fromCur"></select>
+      </div>
+      <button type="button" id="swapBtn" class="swap" aria-label="Swap currencies" title="Ulta karo">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v13"/><path d="m3.5 13.5 3.5 3.5 3.5-3.5"/><path d="M17 20V7"/><path d="m13.5 10.5 3.5-3.5 3.5 3.5"/></svg>
+      </button>
+      <div class="select-wrap">
+        <label class="field-label" for="toCur">Mein (to)</label>
+        <select id="toCur"></select>
+      </div>
+    </div>
+
+    <div class="quick pairs" aria-label="Popular pairs">
+      <button type="button" class="chip pair-chip" data-pair="USD:INR">USD → INR</button>
+      <button type="button" class="chip pair-chip" data-pair="AED:INR">AED → INR</button>
+      <button type="button" class="chip pair-chip" data-pair="EUR:INR">EUR → INR</button>
+      <button type="button" class="chip pair-chip" data-pair="GBP:INR">GBP → INR</button>
+      <button type="button" class="chip pair-chip" data-pair="INR:USD">INR → USD</button>
+      <button type="button" class="chip pair-chip" data-pair="SGD:INR">SGD → INR</button>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <p class="result-from" id="resultFrom">100 US Dollar =</p>
+      <p class="result-big"><span id="resultSym">₹</span><span id="resultVal">0</span></p>
+      <p class="result-code" id="resultCode">Indian Rupee (INR)</p>
+      <div class="rate-lines">
+        <span id="rateLine">1 USD = ₹88.50</span>
+        <span class="dot" aria-hidden="true">·</span>
+        <span id="rateBack">1 INR = $0.0113</span>
+      </div>
+    </div>
+
+    <div class="fee-box">
+      <div class="fee-head">
+        <label class="field-label" for="fee">Bank / agent fee</label>
+        <span class="fee-val" id="feeVal">0%</span>
+      </div>
+      <input id="fee" type="range" min="0" max="5" step="0.25" value="0" aria-describedby="feeHint">
+      <p class="hint" id="feeHint">Fee katne ke baad haath mein: <strong id="netVal">—</strong> <span id="feeCut"></span></p>
+    </div>
+
+    <details class="own-rate">
+      <summary>Apna rate hai? Woh daalo</summary>
+      <div class="own-rate-body">
+        <label class="field-label" for="ownRate" id="ownRateLabel">1 USD = kitne INR?</label>
+        <div class="own-row">
+          <input id="ownRate" type="text" inputmode="decimal" placeholder="jaise 89.25" autocomplete="off">
+          <button type="button" class="btn btn-ghost" id="ownRateReset">Sample rate pe wapas</button>
+        </div>
+        <p class="hint" id="ownRateHint">Khali chhodo toh sample rate chalega. Apna rate sirf isi pair ke liye save hota hai.</p>
+      </div>
+    </details>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="copyBtn">Result copy karo</button>
+      <button type="button" class="btn btn-ghost" id="saveBtn">Note karo</button>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card reveal">
+      <h2>Rate table</h2>
+      <p class="card-sub" id="tableSub">USD se INR mein</p>
+      <table class="rate-table">
+        <thead><tr><th scope="col" id="thFrom">USD</th><th scope="col" id="thTo">INR</th></tr></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="card reveal">
+      <h2>Saved conversions</h2>
+      <p class="card-sub">Tumhare note kiye hue hisaab — isi browser mein rehte hain.</p>
+      <div id="historyEmpty" class="empty">
+        <p class="empty-icon" aria-hidden="true">🧾</p>
+        <p><strong>Abhi kuch note nahi kiya.</strong></p>
+        <p>Upar conversion karke “Note karo” dabao, yahan list ban jayegi.</p>
+      </div>
+      <ul id="historyList" class="history"></ul>
+      <button type="button" class="btn btn-ghost btn-small" id="clearHistory" hidden>Sab saaf karo</button>
+    </div>
+  </section>
+
+  <section class="card reveal" aria-label="All currencies">
+    <h2>Sab currencies mein</h2>
+    <p class="card-sub" id="allSub">100 USD har currency mein kitna banta hai — kisi pe tap karo, wohi target ban jayegi.</p>
+    <div id="allGrid" class="all-grid"></div>
+  </section>
+
+  <section class="note reveal">
+    <h2>Ek imaandaar baat</h2>
+    <p>Yeh rates <strong>sample values</strong> hain jo tum edit kar sakte ho — koi live feed connected nahi hai. Asli transfer se pehle apne bank ya agent ka rate “Apna rate” mein daal ke hisaab lagao, taaki surprise na mile.</p>
+  </section>
+
+  <footer class="footer">
+    <p>BadliDost · Built by Siddhesh · <a href="https://siddhesh3586.github.io/" target="_blank" rel="noopener">Portfolio dekho →</a></p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
