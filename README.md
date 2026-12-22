@@ -1,4 +1,4 @@
-# BadliDost — Currency Converter
+# FX Converter — Currency Converter
 
 "Dollar ho ya Dirham, hisaab pakka."
 
