@@ -1,0 +1,300 @@
+/* UNIQUE IDENTITY: Airport Exchange Counter — a departures rate board.
+   Deep navy split-flap board, brass/gold rules, mono tabular rates,
+   currency chips as counter tokens, square board panels, condensed
+   uppercase headings, saved conversions as printed counter slips.
+   Override layer only: no features, IDs, rates or content changed. */
+
+:root{
+  --board:#0a1628;--board-2:#0e1e38;--panel:#10233f;--panel-2:#0c1c33;
+  --flap:#071222;--gold:#c9a227;--gold-2:#e8c56a;
+  --gold-dim:rgba(201,162,39,.38);--gold-faint:rgba(201,162,39,.16);
+  --text:#f2e9d5;--muted:#9fb0c3;--slip:#f2e9d5;--slip-ink:#14263f;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --cond:"Roboto Condensed","Arial Narrow","Helvetica Neue Condensed",
+         "Liberation Sans Narrow",Arial,sans-serif;
+  --shadow:6px 6px 0 rgba(0,0,0,.38);
+}
+
+/* ---- the board itself: navy with faint flap-row rules ---- */
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  background-color:var(--board);
+  background-image:
+    repeating-linear-gradient(0deg,transparent 0 47px,rgba(201,162,39,.045) 47px 48px),
+    linear-gradient(180deg,var(--board-2),var(--board) 340px);
+  color:var(--text);
+}
+.grain,.glow{display:none} /* kill the generic grain + drifting glow */
+::selection{background:var(--gold);color:var(--board)}
+input,select,button{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px;border-radius:2px}
+
+/* ---- topbar: board header strip under a brass rule ---- */
+.topbar{border-bottom:2px solid var(--gold);padding-top:18px;padding-bottom:14px}
+.brand{color:var(--text)}
+.brand-mark{
+  border-radius:3px;background:var(--gold);color:var(--board);
+  font-family:var(--mono);font-size:23px;box-shadow:3px 3px 0 rgba(0,0,0,.4);
+}
+.brand:hover .brand-mark{transform:rotateX(24deg)}
+.brand-name{
+  font-family:var(--cond);font-size:27px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.14em;
+}
+.brand-name em{color:var(--gold-2)}
+.top-pill{
+  border-radius:3px;background:transparent;color:var(--gold-2);
+  border:1px solid var(--gold-dim);font-family:var(--mono);
+  font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+}
+
+/* ---- hero: the departures / rate-board header panel ---- */
+.hero{
+  position:relative;text-align:center;margin-top:22px;
+  background:var(--panel-2);border:1px solid var(--gold-dim);
+  border-top:3px solid var(--gold);border-radius:4px;
+  box-shadow:var(--shadow);padding:34px 22px 26px;overflow:hidden;
+}
+/* split-flap seam across the board */
+.hero::after{
+  content:"";position:absolute;left:0;right:0;top:50%;height:1px;
+  background:rgba(0,0,0,.45);box-shadow:0 1px 0 rgba(242,233,213,.05);
+  pointer-events:none;
+}
+.eyebrow{
+  font-family:var(--mono);color:var(--gold-2);letter-spacing:.34em;
+}
+h1{
+  font-family:var(--cond);font-weight:700;text-transform:uppercase;
+  letter-spacing:.045em;line-height:1.02;color:var(--text);
+}
+h1 .accent{color:var(--gold-2);white-space:normal}
+h1 .accent::after{display:none} /* no highlighter stroke on a rate board */
+.lede{color:var(--muted)}
+.stats{gap:10px}
+.stat{
+  border-radius:3px;background:var(--flap);border:1px solid var(--gold-dim);
+  border-top:2px solid var(--gold);box-shadow:none;min-width:112px;
+  background-image:linear-gradient(180deg,transparent calc(50% - 1px),
+    rgba(0,0,0,.55) 50%,transparent calc(50% + 1px));
+}
+.stat b{
+  font-family:var(--mono);font-variant-numeric:tabular-nums;
+  color:var(--gold-2);font-size:27px;
+}
+.stat span{color:var(--muted);font-family:var(--mono);letter-spacing:.14em}
+
+/* ---- cards: square board panels, thin gold rules ---- */
+.card{
+  background:var(--panel);border:1px solid var(--gold-dim);
+  border-radius:4px;box-shadow:var(--shadow);color:var(--text);
+}
+.card::before{ /* static brass top rule replaces the animated sheen */
+  height:2px;background:var(--gold);animation:none;
+}
+.card h2{
+  font-family:var(--cond);font-size:25px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.1em;color:var(--text);
+}
+.card-sub{color:var(--muted)}
+.sample-badge{
+  border-radius:3px;background:transparent;color:var(--gold-2);
+  border:1px dashed var(--gold-dim);font-family:var(--mono);
+  font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+}
+
+/* ---- converter: the exchange-counter window, double gold frame ---- */
+.converter{
+  border:2px solid var(--gold);
+  box-shadow:inset 0 0 0 1px var(--board),inset 0 0 0 2px var(--gold-dim),
+             var(--shadow);
+}
+.field-label{
+  font-family:var(--mono);color:var(--gold-2);
+  letter-spacing:.2em;font-size:11.5px;
+}
+.amount-row{
+  background:var(--flap);border:1px solid var(--gold-dim);border-radius:3px;
+  background-image:linear-gradient(180deg,transparent calc(50% - 1px),
+    rgba(0,0,0,.5) 50%,transparent calc(50% + 1px));
+}
+.amount-row:focus-within{
+  border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-faint);
+}
+.amount-sym{font-family:var(--mono);color:var(--gold-2)}
+#amount{
+  font-family:var(--mono);font-variant-numeric:tabular-nums;
+  color:var(--text);caret-color:var(--gold-2);letter-spacing:.02em;
+}
+.hint{color:var(--muted);font-family:var(--mono);font-size:12px}
+.hint strong{color:var(--gold-2);font-variant-numeric:tabular-nums}
+
+/* ---- chips: brass counter tokens / board rows ---- */
+.chip{
+  border-radius:3px;background:var(--panel-2);color:var(--text);
+  border:1px solid var(--gold-dim);font-family:var(--mono);
+  font-variant-numeric:tabular-nums;letter-spacing:.05em;
+  box-shadow:2px 2px 0 rgba(0,0,0,.35);
+}
+.chip:hover{transform:translateY(-1px);border-color:var(--gold);
+  background:var(--panel);color:var(--gold-2)}
+.chip:active{transform:translateY(1px);box-shadow:none}
+.chip.active{background:var(--gold);color:var(--board);border-color:var(--gold)}
+.pair-chip{border-left:3px solid var(--gold)}
+
+/* ---- pair selects: flap cells; swap: square brass token ---- */
+.select-wrap select{
+  background-color:var(--flap);color:var(--text);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23e8c56a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  border:1px solid var(--gold-dim);border-radius:3px;
+  font-family:var(--mono);font-size:14.5px;
+}
+.select-wrap select:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-faint)}
+.select-wrap option{background:var(--board-2);color:var(--text)}
+.swap{
+  border-radius:4px;background:var(--gold);color:var(--board);
+  border:1px solid var(--gold-2);box-shadow:3px 3px 0 rgba(0,0,0,.4);
+}
+.swap:hover{transform:rotate(180deg)}
+.swap:active{transform:rotate(180deg) scale(.94)}
+
+/* ---- result: the big split-flap rate display ---- */
+.result{
+  border-radius:3px;background:var(--flap);color:var(--text);
+  border:2px solid var(--gold);
+  box-shadow:inset 0 0 0 1px var(--flap),inset 0 0 0 2px var(--gold-dim);
+}
+.result::before{ /* flap seam */
+  content:"";position:absolute;left:0;right:0;top:50%;height:1px;
+  background:rgba(0,0,0,.6);box-shadow:0 1px 0 rgba(242,233,213,.06);
+  pointer-events:none;
+}
+.result::after{display:none} /* no watermark glyphs on the board */
+.result-from{
+  font-family:var(--mono);color:var(--muted);
+  text-transform:uppercase;letter-spacing:.16em;font-size:12.5px;
+}
+.result-big{
+  font-family:var(--mono);font-variant-numeric:tabular-nums;
+  color:var(--gold-2);letter-spacing:.01em;text-shadow:none;
+}
+.result-big #resultSym{color:var(--gold)}
+.result-code{
+  font-family:var(--mono);color:var(--muted);
+  text-transform:uppercase;letter-spacing:.18em;font-size:12px;
+}
+.rate-lines{
+  font-family:var(--mono);font-variant-numeric:tabular-nums;
+  color:var(--text);border-top:1px solid var(--gold-dim);
+  padding-top:13px;font-size:13px;
+}
+.rate-lines .dot{color:var(--gold)}
+
+/* ---- fee + own-rate: counter side panels ---- */
+.fee-box{background:var(--panel-2);border:1px solid var(--gold-dim);border-radius:3px}
+.fee-val{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--gold-2)}
+input[type=range]{accent-color:var(--gold)}
+.own-rate{background:var(--panel-2);border:1px dashed var(--gold-dim);border-radius:3px}
+.own-rate summary{
+  font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;
+  color:var(--text);font-size:17px;
+}
+.own-rate summary::after{color:var(--gold-2)}
+.own-row input{
+  background:var(--flap);color:var(--text);border:1px solid var(--gold-dim);
+  border-radius:3px;font-family:var(--mono);font-variant-numeric:tabular-nums;
+}
+.own-row input:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-faint)}
+
+/* ---- buttons: stamped counter keys ---- */
+.btn{
+  border-radius:3px;font-family:var(--cond);font-size:17px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.12em;
+}
+.btn-primary{background:var(--gold);color:var(--board);
+  box-shadow:4px 4px 0 rgba(0,0,0,.45)}
+.btn-primary:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 rgba(0,0,0,.45)}
+.btn-primary:active{transform:translate(2px,2px);box-shadow:0 0 0 rgba(0,0,0,.45)}
+.btn-ghost{background:transparent;border-color:var(--gold-dim);color:var(--gold-2)}
+.btn-ghost:hover{background:var(--panel-2);border-color:var(--gold);transform:none}
+
+/* ---- rate table: board rows, mono tabular ---- */
+.rate-table{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.rate-table th{
+  color:var(--gold-2);letter-spacing:.2em;
+  border-bottom:2px solid var(--gold);
+}
+.rate-table td{border-bottom:1px solid var(--gold-faint);color:var(--text)}
+.rate-table td:last-child{font-family:var(--mono);color:var(--gold-2);font-size:15.5px}
+.rate-table tbody tr:hover{background:rgba(201,162,39,.07)}
+.rate-table tbody tr.hl{background:rgba(201,162,39,.16)}
+
+/* ---- history: printed counter slips, perforated edge ---- */
+.empty{border:1px dashed var(--gold-dim);border-radius:3px;color:var(--muted)}
+.empty strong{color:var(--text)}
+.history{perspective:640px}
+.history li{
+  background:var(--slip);color:var(--slip-ink);border:0;border-radius:2px;
+  border-left:3px dashed var(--gold);box-shadow:3px 3px 0 rgba(0,0,0,.4);
+  font-family:var(--mono);transform-origin:50% 0;
+  animation:slipFlip .45s cubic-bezier(.22,.61,.36,1) both;
+}
+.history .h-main{font-variant-numeric:tabular-nums}
+.history .h-sub{color:#5a6a80;font-size:11.5px;letter-spacing:.04em}
+.history .h-del{background:transparent;color:#8a2f23;border:1px solid rgba(138,47,35,.45);
+  border-radius:2px}
+.history .h-del:hover{transform:none;background:rgba(138,47,35,.1)}
+@keyframes slipFlip{
+  from{opacity:0;transform:rotateX(-64deg)}
+  to{opacity:1;transform:rotateX(0)}
+}
+
+/* ---- all-currencies: board cells ---- */
+.cur-tile{
+  background:var(--panel-2);border:1px solid var(--gold-dim);
+  border-radius:3px;color:var(--text);box-shadow:3px 3px 0 rgba(0,0,0,.32);
+}
+.cur-tile:hover{transform:translateY(-2px);border-color:var(--gold);
+  box-shadow:4px 4px 0 rgba(0,0,0,.32)}
+.cur-tile.target{border-color:var(--gold);background:rgba(201,162,39,.13)}
+.cur-tile .code{font-family:var(--mono);color:var(--gold-2);letter-spacing:.16em}
+.cur-tile .val{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:17px}
+.cur-tile .bar{height:4px;border-radius:0;background:rgba(201,162,39,.18)}
+.cur-tile .bar i{border-radius:0;background:var(--gold)}
+
+/* ---- notice + footer + toast ---- */
+.note{
+  background:var(--panel-2);border:1px solid var(--gold-dim);
+  border-left:5px solid var(--gold);border-radius:3px;
+  box-shadow:var(--shadow);color:var(--text);
+}
+.note h2{
+  font-family:var(--cond);text-transform:uppercase;letter-spacing:.1em;
+  color:var(--gold-2);
+}
+.note p{color:var(--muted)}
+.note strong{color:var(--text)}
+.footer{
+  font-family:var(--mono);font-size:12px;color:var(--muted);
+  border-top:1px solid var(--gold-dim);padding-top:18px;letter-spacing:.04em;
+}
+.footer a{color:var(--gold-2)}
+.toast{
+  background:var(--gold);color:var(--board);border-radius:3px;
+  font-family:var(--mono);font-size:13.5px;box-shadow:4px 4px 0 rgba(0,0,0,.45);
+}
+
+/* ---- motion: split-flap flip-in owned by gsap-enhance.js;
+   without GSAP everything is simply visible — never hidden. ---- */
+.reveal{opacity:1;transform:none;transition:none}
+
+@media(max-width:720px){
+  .hero{padding:26px 16px 20px}
+  .stat{min-width:96px;padding:10px 12px}
+  .card{padding:20px 16px}
+  #amount{font-size:27px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
